@@ -1,0 +1,56 @@
+{
+  "project_name": "Startup MVP - Simple Web App",
+  "region": "ap-southeast-1",
+  "output_file": "startup_mvp_estimate.json",
+  
+  "ec2_instances": [
+    {
+      "instance_type": "t3.small",
+      "count": 1,
+      "name": "Web + App Server",
+      "hours_per_month": 730
+    }
+  ],
+  
+  "rds_instances": [
+    {
+      "instance_type": "db.t3.micro",
+      "engine": "MySQL",
+      "storage_gb": 20,
+      "multi_az": false,
+      "name": "Database"
+    }
+  ],
+  
+  "s3_buckets": [
+    {
+      "storage_gb": 50,
+      "name": "User Uploads"
+    }
+  ],
+  
+  "ebs_volumes": [
+    {
+      "size_gb": 30,
+      "volume_type": "gp3",
+      "count": 1,
+      "name": "Root Volume"
+    }
+  ],
+  
+  "lambda_functions": [
+    {
+      "requests_per_month": 100000,
+      "avg_duration_ms": 150,
+      "memory_mb": 128,
+      "name": "API Functions"
+    }
+  ],
+  
+  "data_transfers": [
+    {
+      "gb_out_to_internet": 100,
+      "name": "Web Traffic"
+    }
+  ]
+}

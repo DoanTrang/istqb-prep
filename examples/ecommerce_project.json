@@ -1,0 +1,84 @@
+{
+  "project_name": "Ứng dụng Web E-commerce",
+  "region": "ap-southeast-1",
+  "output_file": "ecommerce_cost_estimate.json",
+  
+  "ec2_instances": [
+    {
+      "instance_type": "t3.medium",
+      "count": 2,
+      "name": "Web Server (Load Balanced)",
+      "hours_per_month": 730
+    },
+    {
+      "instance_type": "t3.large",
+      "count": 1,
+      "name": "Application Server",
+      "hours_per_month": 730
+    },
+    {
+      "instance_type": "t3.small",
+      "count": 1,
+      "name": "Redis Cache",
+      "hours_per_month": 730
+    }
+  ],
+  
+  "rds_instances": [
+    {
+      "instance_type": "db.t3.medium",
+      "engine": "PostgreSQL",
+      "storage_gb": 200,
+      "multi_az": true,
+      "name": "Production Database"
+    }
+  ],
+  
+  "s3_buckets": [
+    {
+      "storage_gb": 500,
+      "name": "Product Images & Assets"
+    },
+    {
+      "storage_gb": 100,
+      "name": "Backup Storage"
+    }
+  ],
+  
+  "ebs_volumes": [
+    {
+      "size_gb": 100,
+      "volume_type": "gp3",
+      "count": 3,
+      "name": "EC2 Root Volumes"
+    },
+    {
+      "size_gb": 50,
+      "volume_type": "gp3",
+      "count": 1,
+      "name": "Redis Data Volume"
+    }
+  ],
+  
+  "lambda_functions": [
+    {
+      "requests_per_month": 5000000,
+      "avg_duration_ms": 200,
+      "memory_mb": 256,
+      "name": "API Gateway Backend"
+    },
+    {
+      "requests_per_month": 1000000,
+      "avg_duration_ms": 500,
+      "memory_mb": 512,
+      "name": "Image Processing"
+    }
+  ],
+  
+  "data_transfers": [
+    {
+      "gb_out_to_internet": 1000,
+      "name": "CloudFront CDN Traffic"
+    }
+  ]
+}
