@@ -1,0 +1,107 @@
+{
+  "project_name": "Enterprise Application - High Availability",
+  "region": "us-east-1",
+  "output_file": "enterprise_estimate.json",
+  
+  "ec2_instances": [
+    {
+      "instance_type": "m5.xlarge",
+      "count": 4,
+      "name": "Web Tier (Multi-AZ)",
+      "hours_per_month": 730
+    },
+    {
+      "instance_type": "m5.2xlarge",
+      "count": 3,
+      "name": "Application Tier",
+      "hours_per_month": 730
+    },
+    {
+      "instance_type": "r5.large",
+      "count": 2,
+      "name": "Cache Layer (Redis)",
+      "hours_per_month": 730
+    },
+    {
+      "instance_type": "t3.medium",
+      "count": 2,
+      "name": "Bastion Hosts",
+      "hours_per_month": 730
+    }
+  ],
+  
+  "rds_instances": [
+    {
+      "instance_type": "db.r5.xlarge",
+      "engine": "PostgreSQL",
+      "storage_gb": 1000,
+      "multi_az": true,
+      "name": "Primary Database"
+    },
+    {
+      "instance_type": "db.m5.large",
+      "engine": "MySQL",
+      "storage_gb": 500,
+      "multi_az": true,
+      "name": "Analytics Database"
+    }
+  ],
+  
+  "s3_buckets": [
+    {
+      "storage_gb": 5000,
+      "name": "Document Storage"
+    },
+    {
+      "storage_gb": 2000,
+      "name": "Media Assets"
+    },
+    {
+      "storage_gb": 1000,
+      "name": "Backups & Archives"
+    }
+  ],
+  
+  "ebs_volumes": [
+    {
+      "size_gb": 200,
+      "volume_type": "gp3",
+      "count": 9,
+      "name": "EC2 Instance Volumes"
+    },
+    {
+      "size_gb": 500,
+      "volume_type": "io2",
+      "count": 2,
+      "name": "High Performance Volumes"
+    }
+  ],
+  
+  "lambda_functions": [
+    {
+      "requests_per_month": 50000000,
+      "avg_duration_ms": 300,
+      "memory_mb": 512,
+      "name": "Microservices Backend"
+    },
+    {
+      "requests_per_month": 10000000,
+      "avg_duration_ms": 1000,
+      "memory_mb": 1024,
+      "name": "Data Processing"
+    },
+    {
+      "requests_per_month": 5000000,
+      "avg_duration_ms": 150,
+      "memory_mb": 256,
+      "name": "Notification Service"
+    }
+  ],
+  
+  "data_transfers": [
+    {
+      "gb_out_to_internet": 20000,
+      "name": "CDN & API Traffic"
+    }
+  ]
+}

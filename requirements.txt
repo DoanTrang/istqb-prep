@@ -1,0 +1,5 @@
+# AWS Cost Calculator - No external dependencies required
+# Python 3.7+ standard library only
+
+# Optional: For enhanced CLI features (not required)
+# argparse is part of standard library
